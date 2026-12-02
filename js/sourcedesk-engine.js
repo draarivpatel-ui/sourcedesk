@@ -15,6 +15,18 @@ export const STAMP_LABELS = Object.freeze({
   FABRICATED_IMPOSTER: "FABRICATED / IMPOSTER",
 });
 
+export const CUSTOM_CLAIM_STATES = Object.freeze({
+  UNVERIFIED_CHECKLIST: "UNVERIFIED_CHECKLIST",
+  MISLEADING_CONTEXT: STAMP_TYPES.MISLEADING_CONTEXT,
+  FABRICATED_IMPOSTER: STAMP_TYPES.FABRICATED_IMPOSTER,
+});
+
+export const CUSTOM_CLAIM_STATE_LABELS = Object.freeze({
+  UNVERIFIED_CHECKLIST: "UNVERIFIED / CHECKLIST ONLY",
+  MISLEADING_CONTEXT: "MISLEADING CONTEXT RISK",
+  FABRICATED_IMPOSTER: "FABRICATION / IMPOSTER RISK",
+});
+
 export const PROBE_TYPES = Object.freeze([
   "whois",
   "forensics",
@@ -396,19 +408,19 @@ export const DISPATCHES = Object.freeze([
       },
       forensics: {
         title: "Media & Chart Forensics",
-        findingTag: "8 kHz TTS Spectral Cutoff",
+        findingTag: "Simulated 8 kHz Spectral Warning",
         signalWeight: 47,
         summary:
-          "Spectrogram shows a hard brick-wall frequency ceiling at 8.0 kHz, metallic formant artifacts, and zero natural breath pauses typical of low-bitrate voice cloning.",
-        telemetry: "SPECTRAL-CEILING: 8.0 kHz | BREATH-CADENCE: 0 | CLONE-SCORE: 94%",
+          "In this simulated training fixture, the spectrogram shows a hard brick-wall frequency ceiling at 8.0 kHz, metallic formant artifacts, and zero natural breath pauses. These are warning signs, not proof, because natural recordings can also be band-limited.",
+        telemetry: "SIMULATED-SPECTRAL-CEILING: 8.0 kHz | BREATH-CADENCE: 0 | INDICATORS: warning signs, not proof",
       },
       primary: {
         title: "Primary Source Cross-Check",
         findingTag: "Zero Agency Corroboration",
         signalWeight: 45,
         summary:
-          "Official Transit Authority live GTFS-realtime feed and verified dispatch desk confirm all rail lines are running on normal 6-minute headways.",
-        telemetry: "GTFS-STATUS: Normal Service | HEADWAY: 6 min | GRID-FAULTS: 0",
+          "In this embedded training fixture, the official Transit Authority GTFS-realtime feed and verified dispatch desk confirm all rail lines are running on normal 6-minute headways.",
+        telemetry: "SIMULATED-GTFS-STATUS: Normal Service | HEADWAY: 6 min | GRID-FAULTS: 0",
       },
       rhetoric: {
         title: "Urgency & Framing Scanner",
@@ -421,18 +433,18 @@ export const DISPATCHES = Object.freeze([
     },
     artifactData: {
       type: "audio-spectrogram",
-      title: "Acoustic Spectrogram & GTFS Audit",
-      viralHeader: "Viral Voice Clip (cdn-voice-clip-774.xyz)",
+      title: "Simulated Acoustic Spectrogram & Transit Cross-Check",
+      viralHeader: "Simulated Viral Voice Clip (cdn-voice-clip-774.xyz)",
       viralDetail:
-        "Hard 8.0 kHz brick-wall spectral cutoff, uniform robotic pitch contour, zero room ambience.",
-      viralMetric: "8.0 kHz TTS Ceiling",
-      verifiedHeader: "Authentic Press Audio + Live GTFS",
+        "Hard 8.0 kHz brick-wall spectral cutoff, uniform robotic pitch contour, zero room ambience. These signs trigger checking, not a cloning conclusion by themselves.",
+      viralMetric: "8.0 kHz Spectral Warning",
+      verifiedHeader: "Simulated Reference Audio + Transit Feed",
       verifiedDetail:
-        "Full 20.0 kHz natural vocal harmonics and verified GTFS telemetry showing normal 6-minute train headways.",
-      verifiedMetric: "20.0 kHz Natural / Live",
+        "Reference wideband vocal harmonics and embedded GTFS fixture telemetry showing normal 6-minute train headways.",
+      verifiedMetric: "Reference Fixture / Normal Service",
     },
     debrief:
-      "Synthetic voice-clone hoaxes often exhibit a hard 8 kHz frequency ceiling and instruct listeners not to check official news. Pairing spectrogram inspection with live GTFS transit feeds neutralizes commuter panic.",
+      "A hard 8 kHz frequency ceiling is a warning sign, not proof of voice cloning, because natural recordings can also be band-limited. The decisive habit is checking primary transit service sources; in this simulated case, the embedded GTFS fixture contradicts the voice memo.",
   },
 ]);
 
@@ -768,23 +780,25 @@ export function evaluateCustomClaim(activeSignalIds = [], headlineText = "") {
 
   const clampedRisk = Math.max(0, Math.min(100, riskScore));
 
-  let recommendedStamp = STAMP_TYPES.VERIFIED_BULLETIN;
-  let verdictLabel = "LOW RISK: PROCEED WITH PRIMARY VERIFICATION";
+  let recommendedStamp = CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST;
+  let verdictLabel = trimmed
+    ? "UNVERIFIED: CHECKLIST SIGNALS ONLY, RUN PRIMARY-SOURCE CHECKS"
+    : "UNVERIFIED: EMPTY INPUT, NO FACT CHECK PERFORMED";
   if (clampedRisk >= 52 || activeSet.has("domainSpoof")) {
-    recommendedStamp = STAMP_TYPES.FABRICATED_IMPOSTER;
+    recommendedStamp = CUSTOM_CLAIM_STATES.FABRICATED_IMPOSTER;
     verdictLabel =
       clampedRisk >= 52
-        ? "HIGH RISK: HOLD & QUARANTINE AS LIKELY IMPOSTER / FABRICATED"
-        : "DOMAIN IMPOSTER FLAG: QUARANTINE PENDING EDITORIAL REVIEW";
+        ? "HIGH RISK: HOLD SHARING; CHECKLIST WARNING SIGNS ARE NOT PROOF"
+        : "DOMAIN IMPOSTER FLAG: QUARANTINE PENDING PRIMARY-SOURCE REVIEW";
   } else if (clampedRisk >= 24) {
-    recommendedStamp = STAMP_TYPES.MISLEADING_CONTEXT;
-    verdictLabel = "MODERATE RISK: AUDIT FOR MISSING OR DISTORTED CONTEXT";
+    recommendedStamp = CUSTOM_CLAIM_STATES.MISLEADING_CONTEXT;
+    verdictLabel = "MODERATE RISK: CHECK MISSING OR DISTORTED CONTEXT BEFORE SHARING";
   }
 
   return {
     riskScore: clampedRisk,
     recommendedStamp,
-    recommendedStampLabel: STAMP_LABELS[recommendedStamp],
+    recommendedStampLabel: CUSTOM_CLAIM_STATE_LABELS[recommendedStamp],
     verdictLabel,
     triggeredCount: triggeredSignals.length,
     remediations: triggeredSignals.map((s) => s.remediation),

@@ -10,14 +10,14 @@
     content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self';"
   />
   <title>SourceDesk | Civic Lateral-Reading &amp; Media Verification Game</title>
-  <meta name="description" content="Civic lateral-reading and media verification newsroom game. Cross-check WHOIS registries, raw chart baselines, and primary telemetry across 6 civic dispatches." />
+  <meta name="description" content="Simulated civic lateral-reading and media verification newsroom game. Cross-check embedded WHOIS, chart, agency and media fixtures across 6 fictional training dispatches." />
   <meta property="og:title" content="SourceDesk | Civic Lateral-Reading &amp; Media Verification Game" />
-  <meta property="og:description" content="Civic lateral-reading and media verification newsroom game. Cross-check WHOIS registries, raw chart baselines, and primary telemetry across 6 civic dispatches." />
+  <meta property="og:description" content="Simulated civic lateral-reading and media verification newsroom game. Cross-check embedded WHOIS, chart, agency and media fixtures across 6 fictional training dispatches." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://aariv.me/sourcedesk/" />
+  <meta property="og:url" content="https://aariv.xyz/sourcedesk/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SourceDesk | Civic Lateral-Reading &amp; Media Verification Game" />
-  <meta name="twitter:description" content="Civic lateral-reading and media verification newsroom game. Cross-check WHOIS registries, raw chart baselines, and primary telemetry across 6 civic dispatches." />
+  <meta name="twitter:description" content="Simulated civic lateral-reading and media verification newsroom game. Cross-check embedded WHOIS, chart, agency and media fixtures across 6 fictional training dispatches." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23121619'/%3E%3Crect x='5' y='6' width='22' height='20' rx='2' fill='none' stroke='%23F6F3EC' stroke-width='2'/%3E%3Cline x1='9' y1='12' x2='23' y2='12' stroke='%23D9381E' stroke-width='2'/%3E%3Cline x1='9' y1='17' x2='17' y2='17' stroke='%23F6F3EC' stroke-width='2'/%3E%3Ccircle cx='21' cy='19' r='3' fill='none' stroke='%23D9381E' stroke-width='2'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -92,10 +92,13 @@
       <div class="hero-copy-column">
         <h1>Investigate Before You Amplify.</h1>
         <p class="hero-lead">
-          You are on the evening verification desk. Viral flood claims, miracle study headlines, imposter relief links, and synthetic voice memos are hitting community feeds. Use lateral-reading instruments to cross-check WHOIS registries, raw chart baselines, and primary telemetry before issuing your editorial stamp.
+          You are on the evening verification desk. Viral flood claims, miracle study headlines, imposter relief links, and synthetic voice memos are hitting community feeds. Use lateral-reading instruments to cross-check embedded WHOIS, chart, agency and media fixtures before issuing your editorial stamp.
+        </p>
+        <p class="simulation-boundary-note">
+          Simulation boundary: all 6 dispatches are fictional training cases. Agency readings, share counts, impact metrics, archive comparisons and diagrams are embedded fixtures. This page does not query live USGS, FEMA, NOAA, GTFS, WHOIS, archive or audio-analysis services.
         </p>
 
-        <div class="telemetry-strip" role="region" aria-label="Live shift score and civic impact telemetry">
+        <div class="telemetry-strip" role="region" aria-label="Simulated shift score and civic impact telemetry">
           <div class="telemetry-cell">
             <div class="telemetry-value" id="metric-total-score">0</div>
             <div class="telemetry-caption">Desk Score (0-600)</div>
@@ -106,7 +109,7 @@
           </div>
           <div class="telemetry-cell">
             <div class="telemetry-value" id="metric-shares-prevented">0</div>
-            <div class="telemetry-caption">Civic Reach Protected</div>
+            <div class="telemetry-caption">Simulated Civic Reach Protected</div>
           </div>
           <div class="telemetry-cell">
             <div class="telemetry-value" id="metric-trust-rating">C / Provisional Copy Desk</div>
@@ -160,8 +163,9 @@
               <span class="badge-mono" id="dispatch-code-badge">SD-2026-01</span>
               <span class="badge-mono" id="dispatch-category-badge">Civic Emergency Claim</span>
               <span class="badge-mono" id="dispatch-timestamp">23:42 LOCAL</span>
+              <span class="badge-mono badge-simulated">SIMULATED TRAINING CASE</span>
             </div>
-            <span class="badge-velocity" id="dispatch-velocity">18,400 est. shares/hr</span>
+            <span class="badge-velocity" id="dispatch-velocity">18,400 simulated shares/hr</span>
           </div>
 
           <h2 class="dossier-headline" id="dispatch-headline" aria-live="polite">
@@ -275,12 +279,12 @@
       </div>
     </section>
 
-    <section class="custom-verifier-section" aria-label="Custom claim and headline lateral-reading verifier">
+    <section class="custom-verifier-section" aria-label="Custom claim and headline lateral-reading risk checklist">
       <div class="custom-verifier-card">
         <div class="custom-verifier-left">
-          <h2>Custom Claim &amp; Headline Verifier Checklist</h2>
+          <h2>Custom Claim &amp; Headline Risk Checklist</h2>
           <p class="custom-verifier-intro">
-            Testing a real-world post, forwarded message, or study headline outside the 6 dispatches? Paste the headline below and toggle any lateral-reading red flags you observe to compute a live Credibility Risk Score.
+            Testing a real-world post, forwarded message, or study headline outside the 6 simulated dispatches? Paste the headline below and toggle any lateral-reading red flags you observe. This checklist does not verify facts, query live sources, or prove a claim true. It only scores warning signs and lists the primary-source checks still required.
           </p>
 
           <div class="custom-input-group">
@@ -300,13 +304,13 @@
         </div>
 
         <div class="custom-verifier-right" aria-live="polite">
-          <h3>Live Credibility Risk Assessment</h3>
+          <h3>Checklist Risk Assessment</h3>
           <div class="risk-meter-row">
             <span class="risk-score-number" id="custom-risk-score">0 / 100</span>
-            <span class="recommended-stamp-pill" id="custom-recommended-stamp">VERIFIED BULLETIN</span>
+            <span class="recommended-stamp-pill" id="custom-recommended-stamp">UNVERIFIED / CHECKLIST ONLY</span>
           </div>
           <div class="verdict-summary-line" id="custom-verdict-label">
-            LOW RISK: PROCEED WITH PRIMARY VERIFICATION
+            UNVERIFIED: EMPTY INPUT, NO FACT CHECK PERFORMED
           </div>
           <ul class="remediation-list" id="custom-remediation-list"></ul>
         </div>
@@ -389,6 +393,9 @@
     <div class="footer-inner">
       <p>
         <strong>SourceDesk Civic Media Literacy Game:</strong> Built for the Girls Who Code HHS Hackathon 2026 ("Level up your gameplay, level up the world. Build a game for social good"). Teaches Stanford History Education Group (Civic Online Reasoning) lateral-reading habits across health, weather, environmental data, and phishing defense.
+      </p>
+      <p>
+        <strong>Simulation Boundary:</strong> Every dispatch, agency reading, impact metric, forensic diagram and transit or weather feed in SourceDesk is a fictional embedded training fixture. The acoustic panel teaches warning signs only; bandwidth alone is not proof of cloning. Primary-source checking is the verification habit being taught.
       </p>
       <p>
         <strong>Verification &amp; Disclosure Note:</strong> Playtesting and scoring balance were verified via an automated bot simulation harness across 592,704 simulated clue-inspection and decision combinations (<code>scripts/verify-playtest-matrix.js</code>), not human subjects. Built with AI coding and illustration assistance per Girls Who Code HHS Hackathon Rule 2.

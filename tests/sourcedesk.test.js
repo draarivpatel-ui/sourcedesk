@@ -7,6 +7,7 @@ import {
   PROBE_METADATA,
   DISPATCHES,
   CUSTOM_CLAIM_SIGNALS,
+  CUSTOM_CLAIM_STATES,
   getDispatchById,
   createInitialGameState,
   getInspectedProbes,
@@ -346,7 +347,9 @@ describe("SourceDesk Core Verification & Lateral-Reading Engine", () => {
   it("22. evaluateCustomClaim computes risk score and recommended stamp across all signal tiers", () => {
     const low = evaluateCustomClaim([], "NWS issues Excessive Heat Warning from 12 PM to 8 PM");
     assert.equal(low.riskScore, 0);
-    assert.equal(low.recommendedStamp, STAMP_TYPES.VERIFIED_BULLETIN);
+    assert.equal(low.recommendedStamp, CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST);
+    assert.equal(low.recommendedStampLabel, "UNVERIFIED / CHECKLIST ONLY");
+    assert.match(low.verdictLabel, /^UNVERIFIED/);
     assert.equal(low.triggeredCount, 0);
 
     const mod = evaluateCustomClaim(["missingPrimary"], "Study shows coffee improves focus");
@@ -370,7 +373,8 @@ describe("SourceDesk Core Verification & Lateral-Reading Engine", () => {
       "URGENT!! Share before deleted! Miracle 100% proven!"
     );
     assert.equal(textHeuristic.riskScore, 16);
-    assert.equal(textHeuristic.recommendedStamp, STAMP_TYPES.VERIFIED_BULLETIN);
+    assert.equal(textHeuristic.recommendedStamp, CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST);
+    assert.match(textHeuristic.verdictLabel, /^UNVERIFIED/);
 
     const allSignals = evaluateCustomClaim(
       CUSTOM_CLAIM_SIGNALS.map((s) => s.id),
@@ -568,7 +572,15 @@ describe("SourceDesk Core Verification & Lateral-Reading Engine", () => {
   it("36. evaluateCustomClaim handles non-array activeSignalIds and non-string headlineText safely", () => {
     const res = evaluateCustomClaim(null, null);
     assert.equal(res.riskScore, 0);
-    assert.equal(res.recommendedStamp, STAMP_TYPES.VERIFIED_BULLETIN);
+    assert.equal(res.recommendedStamp, CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST);
+    assert.match(res.verdictLabel, /NO FACT CHECK PERFORMED/);
+
+    for (const unverifiedInput of ["", "The moon is made of cheese"]) {
+      const evaluation = evaluateCustomClaim([], unverifiedInput);
+      assert.equal(evaluation.recommendedStamp, CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST);
+      assert.equal(evaluation.recommendedStampLabel, "UNVERIFIED / CHECKLIST ONLY");
+      assert.doesNotMatch(evaluation.verdictLabel, /LOW RISK|\bVERIFIED\b/);
+    }
   });
 
   it("37. evaluateCustomClaim detects question-exclamation cluster (?!) in headlineText", () => {

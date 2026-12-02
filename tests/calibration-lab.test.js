@@ -21,6 +21,7 @@ const {
   PROBE_TYPES,
   STAMP_TYPES,
   CUSTOM_CLAIM_SIGNALS,
+  CUSTOM_CLAIM_STATES,
   createInitialGameState,
   getInspectedProbes,
   inspectProbe,
@@ -562,7 +563,7 @@ describe("Custom Claim Stress Presets", () => {
     "typosquat-sms": { risk: 68, stamp: "FABRICATED_IMPOSTER" },
     "truncated-axis": { risk: 44, stamp: "MISLEADING_CONTEXT" },
     "n11-study": { risk: 36, stamp: "MISLEADING_CONTEXT" },
-    "gov-heat": { risk: 0, stamp: "VERIFIED_BULLETIN" },
+    "gov-heat": { risk: 0, stamp: "UNVERIFIED_CHECKLIST" },
     "synthetic-audio": { risk: 52, stamp: "FABRICATED_IMPOSTER" },
   };
 
@@ -609,11 +610,13 @@ describe("Custom Claim Stress Presets", () => {
     }
   });
 
-  it("P9. gov-heat preset is the clean low-risk control", () => {
+  it("P9. gov-heat preset is the clean unverified checklist control", () => {
     const { evaluation, preset } = lab.evaluatePreset("gov-heat");
     assert.equal(preset.signalIds.length, 0);
     assert.equal(evaluation.riskScore, 0);
-    assert.match(evaluation.verdictLabel, /LOW RISK/);
+    assert.equal(evaluation.recommendedStamp, CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST);
+    assert.match(evaluation.verdictLabel, /^UNVERIFIED/);
+    assert.doesNotMatch(evaluation.verdictLabel, /LOW RISK/);
   });
 });
 

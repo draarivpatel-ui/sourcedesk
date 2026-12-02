@@ -122,6 +122,10 @@ test("DOM Smoke 17: all DOM IDs referenced via getElementById in js/app.js exist
 
 test("DOM Smoke 18: footer explicitly discloses automated bot playtesting across 592,704 combinations", () => {
   assert.match(indexHtml, /automated bot simulation harness across 592,704 simulated/);
+  assert.match(indexHtml, /SIMULATED TRAINING CASE/);
+  assert.match(indexHtml, /does not query live USGS, FEMA, NOAA, GTFS, WHOIS, archive or audio-analysis services/);
+  assert.match(indexHtml, /bandwidth alone is not proof of cloning/i);
+  assert.match(indexHtml, /UNVERIFIED \/ CHECKLIST ONLY/);
 });
 
 test("DOM Smoke 19: all 6 dispatches and 4 probes per dispatch are free of em/en-dashes and emojis", () => {
