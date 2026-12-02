@@ -1,6 +1,6 @@
 # SourceDesk: Civic Lateral-Reading & Media Verification Game
 
-**Live Deployment:** [https://aariv.me/sourcedesk/](https://aariv.me/sourcedesk/)  
+**Live Deployment:** [https://aariv.xyz/sourcedesk/](https://aariv.xyz/sourcedesk/)  
 **Track:** Girls Who Code HHS Hackathon 2026 ("Level up your gameplay, level up the world. Build a game for social good")
 
 ## Overview
