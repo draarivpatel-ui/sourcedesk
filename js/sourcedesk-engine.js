@@ -283,7 +283,7 @@ export const DISPATCHES = Object.freeze([
         findingTag: "Matches ASOS Telemetry",
         signalWeight: 32,
         summary:
-          "Regional ASOS weather station telemetry confirms ambient 99 F and dewpoint 74 F, yielding a calibrated 109 F heat index.",
+          "In this embedded training fixture, regional ASOS weather station telemetry reports ambient 99 F and dewpoint 74 F, yielding a calibrated 109 F heat index.",
         telemetry: "ASOS-TEMP: 99.0 F | DEWPOINT: 74.0 F | HEAT-INDEX: 109.0 F",
       },
       primary: {

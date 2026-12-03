@@ -600,6 +600,15 @@ describe("SourceDesk Core Verification & Lateral-Reading Engine", () => {
     }
   });
 
+  it("36b. blank headlines stay unverified even when warning flags remain selected", () => {
+    for (const activeSignalIds of [["missingPrimary"], ["missingPrimary", "croppedOrTruncated"], ["domainSpoof"]]) {
+      const evaluation = evaluateCustomClaim(activeSignalIds, "   ");
+      assert.equal(evaluation.riskScore, 0);
+      assert.equal(evaluation.recommendedStamp, CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST);
+      assert.match(evaluation.verdictLabel, /EMPTY INPUT, NO FACT CHECK PERFORMED/);
+    }
+  });
+
   it("37. evaluateCustomClaim detects question-exclamation cluster (?!) in headlineText", () => {
     const res = evaluateCustomClaim([], "Can you believe this happened?!");
     assert.equal(res.riskScore, 8);

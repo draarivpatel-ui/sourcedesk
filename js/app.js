@@ -100,7 +100,7 @@ function buildForensicGraphicSvg(dispatch) {
     return `
       <svg class="forensic-svg" viewBox="0 0 520 150" role="img" aria-label="Simulated comparison of truncated axis 88 to 92 versus zero baseline 0 to 100">
         <rect x="8" y="8" width="240" height="134" rx="4" fill="#EFECE3" stroke="#121619" stroke-width="1.5"/>
-        <text x="20" y="28" fill="#A84B08" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SIMULATED VIRAL: Y-AXIS [88.0 - 92.0]</text>
+        <text x="20" y="28" fill="#A84B08" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SIMULATED VIRAL AXIS</text>
         <line x1="36" y1="42" x2="36" y2="122" stroke="#121619" stroke-width="1.5"/>
         <line x1="36" y1="122" x2="226" y2="122" stroke="#121619" stroke-width="1.5"/>
         <rect x="64" y="48" width="46" height="74" fill="#C92E16"/>
