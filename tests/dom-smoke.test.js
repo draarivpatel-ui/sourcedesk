@@ -13,6 +13,7 @@ import {
   submitDispatchStamp,
   getDispatchProgressSummary
 } from "../js/sourcedesk-engine.js";
+import { buildPrintGuideHtml } from "../js/print-guide.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..");
@@ -126,8 +127,13 @@ test("DOM Smoke 18: footer explicitly discloses automated bot playtesting across
   assert.match(indexHtml, /does not query live USGS, FEMA, NOAA, GTFS, WHOIS, archive or audio-analysis services/);
   assert.match(indexHtml, /bandwidth alone is not proof of cloning/i);
   assert.match(indexHtml, /UNVERIFIED \/ CHECKLIST ONLY/);
-  assert.match(appJs, /Simulation boundary: every dispatch, agency reading, impact metric and diagram/);
+  assert.match(appJs, /holder\.innerHTML = buildPrintGuideHtml\(\)/);
   assert.match(appJs, /aria-label="Simulated forensic discrepancy comparison diagram"/);
+  const printGuide = buildPrintGuideHtml();
+  assert.match(printGuide, /Simulation boundary: every dispatch, agency reading, impact metric and diagram/);
+  assert.match(printGuide, /<th>Simulated Verdict<\/th>/);
+  assert.match(printGuide, /<th>Simulated Fixture Findings<\/th>/);
+  assert.equal((printGuide.match(/Simulated fixture evidence,/g) || []).length, 12);
   assert.doesNotMatch(JSON.stringify(DISPATCHES), /confirmed live/i);
 });
 

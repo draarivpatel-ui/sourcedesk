@@ -613,6 +613,8 @@ describe("Custom Claim Stress Presets", () => {
   it("P9. gov-heat preset is the clean unverified checklist control", () => {
     const { evaluation, preset } = lab.evaluatePreset("gov-heat");
     assert.equal(preset.signalIds.length, 0);
+    assert.match(preset.label, /^Simulated /);
+    assert.match(preset.note, /^Simulated /);
     assert.equal(evaluation.riskScore, 0);
     assert.equal(evaluation.recommendedStamp, CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST);
     assert.match(evaluation.verdictLabel, /^UNVERIFIED/);
@@ -737,6 +739,8 @@ describe("Audited Desk Brief Exporter", () => {
     const lines = b.csv.trimEnd().split("\n");
     assert.equal(lines[0], "# sourcedesk-desk-brief/1");
     assert.match(lines[1], /^# sha256: [0-9a-f]{64}$/);
+    assert.match(lines[2], /fictional embedded training fixtures/);
+    assert.ok(lines.length > 4, "expected stamped dispatch rows after the provenance header");
     assert.equal(lines[3], "dispatch_code,dispatch_id,selected_stamp,correct_stamp,is_correct,round_score,accuracy_points,evidence_points,efficiency_bonus,streak_bonus,blind_penalty,key_hits,probes_inspected,revised");
     assert.equal(lines.length - 4, 6);
   });
@@ -745,6 +749,7 @@ describe("Audited Desk Brief Exporter", () => {
     const b = lab.briefForState(fullSGame());
     const parsed = JSON.parse(b.json);
     assert.equal(parsed.schema, "sourcedesk-desk-brief/1");
+    assert.match(parsed.disclosure, /Dispatch verdicts, agency readings, civic reach totals and scoring outcomes are fictional embedded training fixtures/);
     assert.equal(parsed.deskTotals.totalScore, 585);
     assert.equal(parsed.decisions.length, 6);
     assert.equal(parsed.decisions[0].roundScore, 95);
@@ -756,6 +761,10 @@ describe("Audited Desk Brief Exporter", () => {
     assert.match(b.markdown, /SHA-256 over canonical JSON/);
     assert.match(b.markdown, /not a signature/);
     assert.match(b.markdown, /automated bot simulation harness across 592,704/);
+    assert.match(b.markdown, /fictional embedded training fixtures/);
+    assert.match(b.markdown, /simulated civic reach protected/);
+    assert.match(b.markdown, /Simulated Stamp Filed/);
+    assert.match(b.markdown, /Expected Fixture Stamp/);
   });
 
   it("B13. hostile state fields are normalized instead of crashing", () => {

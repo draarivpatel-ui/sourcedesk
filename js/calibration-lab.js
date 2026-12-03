@@ -108,11 +108,11 @@
     }),
     Object.freeze({
       id: "gov-heat",
-      label: "Verified .gov Heat Alert",
+      label: "Simulated .gov Heat Alert",
       headline:
         "NWS issues Excessive Heat Warning 12 PM to 8 PM; six city cooling centers open with fare waivers",
       signalIds: Object.freeze([]),
-      note: "Calm operational bulletin on a signed .gov feed with corroborating telemetry.",
+      note: "Simulated calm operational bulletin on a signed .gov feed with corroborating telemetry; no verification outcome is implied.",
     }),
     Object.freeze({
       id: "synthetic-audio",
@@ -792,7 +792,7 @@
         schema: BRIEF_SCHEMA,
         app: "SourceDesk Calibration & Scoring Lab",
         disclosure:
-          "Playtesting and scoring balance verified via an automated bot simulation harness across 592,704 simulated clue-inspection and decision combinations, not human subjects.",
+          "Playtesting and scoring balance verified via an automated bot simulation harness across 592,704 simulated clue-inspection and decision combinations, not human subjects. Dispatch verdicts, agency readings, civic reach totals and scoring outcomes are fictional embedded training fixtures, not live verification or measured real-world impact.",
         deskTotals: core.totals,
         decisions: core.decisions,
       };
@@ -822,7 +822,7 @@
       var lines = [
         "# " + BRIEF_SCHEMA,
         "# sha256: " + digest,
-        "# automated bot playtest disclosure: 592,704 simulated combinations, not human subjects",
+        "# automated bot playtest disclosure: 592,704 simulated combinations, not human subjects; dispatch verdicts, agency readings and civic reach totals are fictional embedded training fixtures",
         "dispatch_code,dispatch_id,selected_stamp,correct_stamp,is_correct,round_score,accuracy_points,evidence_points,efficiency_bonus,streak_bonus,blind_penalty,key_hits,probes_inspected,revised",
       ];
       for (var i7 = 0; i7 < signedBody.decisions.length; i7 += 1) {
@@ -861,12 +861,12 @@
       lines.push("## Desk Totals");
       lines.push("");
       lines.push("- Total score: " + t.totalScore + " across " + t.completedCount + " stamped dispatches (" + t.correctCount + " correct, " + t.accuracyPercent + "% accuracy)");
-      lines.push("- Streak: " + t.streak + " (max " + t.maxStreak + "), civic reach protected: " + t.sharesPrevented + ", verified reach supported: " + t.verifiedReachSupported);
+      lines.push("- Streak: " + t.streak + " (max " + t.maxStreak + "), simulated civic reach protected: " + t.sharesPrevented + ", simulated verified reach supported: " + t.verifiedReachSupported);
       lines.push("- Editorial standing: " + mdEsc(t.ratingGrade) + " / " + mdEsc(t.ratingTitle));
       lines.push("");
       lines.push("## Decisions");
       lines.push("");
-      lines.push("| Dispatch | Stamp Filed | Expected | Correct | Score | Probes | Blind Penalty |");
+      lines.push("| Simulated Dispatch | Simulated Stamp Filed | Expected Fixture Stamp | Correct | Score | Probes | Blind Penalty |");
       lines.push("| --- | --- | --- | --- | --- | --- | --- |");
       for (var i8 = 0; i8 < signedBody.decisions.length; i8 += 1) {
         var d = signedBody.decisions[i8];

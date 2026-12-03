@@ -99,7 +99,7 @@ export const DISPATCHES = Object.freeze([
         findingTag: "Contradicts Gauge Telemetry",
         signalWeight: 40,
         summary:
-          "Official River Authority and County OEM gauges report 0 gate operations tonight. River stage is steady at 11.4 ft (flood action stage is 28.0 ft).",
+          "In this embedded training fixture, official River Authority and County OEM gauges report 0 gate operations tonight. River stage is steady at 11.4 ft (flood action stage is 28.0 ft).",
         telemetry: "USGS-GAUGE: 11.40 ft | GATE-FLOW: 0 cfs | OEM-ALERTS: 0 active",
       },
       rhetoric: {
@@ -227,7 +227,7 @@ export const DISPATCHES = Object.freeze([
         findingTag: "Official Scam Advisory",
         signalWeight: 44,
         summary:
-          "Verified DisasterAssistance.gov and FEMA advisories confirm no $1,850 SMS utility portal exists and warn residents against .org imposter links.",
+          "In this embedded training fixture, DisasterAssistance.gov and FEMA advisories state that no $1,850 SMS utility portal exists and warn residents against .org imposter links.",
         telemetry: "OFFICIAL-PORTAL: DisasterAssistance.gov | SMS-PIN-ASK: Never",
       },
       rhetoric: {
@@ -291,7 +291,7 @@ export const DISPATCHES = Object.freeze([
         findingTag: "3-Source Primary Match",
         signalWeight: 46,
         summary:
-          "Cross-verified across NWS CAP alert bulletin #URG-2026-884, public library operating schedules, and municipal transit directive #2026-14.",
+          "In this embedded training fixture, NWS CAP alert bulletin #URG-2026-884, public library operating schedules, and municipal transit directive #2026-14 agree.",
         telemetry: "NWS-CAP: Active | COOLING-SITES: 6 confirmed | TRANSIT: Fare waived",
       },
       rhetoric: {
@@ -419,8 +419,8 @@ export const DISPATCHES = Object.freeze([
         findingTag: "Zero Agency Corroboration",
         signalWeight: 45,
         summary:
-          "In this embedded training fixture, the official Transit Authority GTFS-realtime feed and verified dispatch desk confirm all rail lines are running on normal 6-minute headways.",
-        telemetry: "SIMULATED-GTFS-STATUS: Normal Service | HEADWAY: 6 min | GRID-FAULTS: 0",
+          "In this embedded training fixture, the official Transit Authority GTFS-realtime feed and verified dispatch desk confirm all rail lines are running on normal 6-minute headways, and the operations desk explicitly denies issuing any 5:00 PM shutdown order.",
+        telemetry: "SIMULATED-GTFS-STATUS: Normal Service | HEADWAY: 6 min | GRID-FAULTS: 0 | SHUTDOWN-ORDER: Denied by ops desk",
       },
       rhetoric: {
         title: "Urgency & Framing Scanner",
@@ -440,11 +440,11 @@ export const DISPATCHES = Object.freeze([
       viralMetric: "8.0 kHz Spectral Warning",
       verifiedHeader: "Simulated Reference Audio + Transit Feed",
       verifiedDetail:
-        "Reference wideband vocal harmonics and embedded GTFS fixture telemetry showing normal 6-minute train headways.",
+        "Reference wideband vocal harmonics plus embedded GTFS fixture telemetry and an operations-desk denial of the claimed shutdown order.",
       verifiedMetric: "Reference Fixture / Normal Service",
     },
     debrief:
-      "A hard 8 kHz frequency ceiling is a warning sign, not proof of voice cloning, because natural recordings can also be band-limited. The decisive habit is checking primary transit service sources; in this simulated case, the embedded GTFS fixture contradicts the voice memo.",
+      "A hard 8 kHz frequency ceiling is a warning sign, not proof of voice cloning, because natural recordings can also be band-limited. In this simulated case, the embedded GTFS fixture and operations-desk denial contradict the service-shutdown claim. The game stamp concerns that fabricated service claim; the clip origin remains undetermined by the spectral warning signs.",
   },
 ]);
 
@@ -779,6 +779,17 @@ export function evaluateCustomClaim(activeSignalIds = [], headlineText = "") {
   }
 
   const clampedRisk = Math.max(0, Math.min(100, riskScore));
+
+  if (!trimmed) {
+    return {
+      riskScore: 0,
+      recommendedStamp: CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST,
+      recommendedStampLabel: CUSTOM_CLAIM_STATE_LABELS[CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST],
+      verdictLabel: "UNVERIFIED: EMPTY INPUT, NO FACT CHECK PERFORMED",
+      triggeredCount: triggeredSignals.length,
+      remediations: triggeredSignals.map((s) => s.remediation),
+    };
+  }
 
   let recommendedStamp = CUSTOM_CLAIM_STATES.UNVERIFIED_CHECKLIST;
   let verdictLabel = trimmed

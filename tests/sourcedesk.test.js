@@ -355,11 +355,15 @@ describe("SourceDesk Core Verification & Lateral-Reading Engine", () => {
     const mod = evaluateCustomClaim(["missingPrimary"], "Study shows coffee improves focus");
     assert.equal(mod.riskScore, 24);
     assert.equal(mod.recommendedStamp, STAMP_TYPES.MISLEADING_CONTEXT);
+    assert.equal(mod.recommendedStampLabel, "MISLEADING CONTEXT RISK");
+    assert.match(mod.verdictLabel, /^MODERATE RISK/);
     assert.equal(mod.triggeredCount, 1);
 
     const domainOverride = evaluateCustomClaim(["domainSpoof"], "Normal headline");
     assert.equal(domainOverride.riskScore, 28);
     assert.equal(domainOverride.recommendedStamp, STAMP_TYPES.FABRICATED_IMPOSTER);
+    assert.equal(domainOverride.recommendedStampLabel, "FABRICATION / IMPOSTER RISK");
+    assert.match(domainOverride.verdictLabel, /^DOMAIN IMPOSTER FLAG/);
 
     const high = evaluateCustomClaim(
       ["missingPrimary", "croppedOrTruncated", "conflictOfInterest"],
@@ -367,6 +371,8 @@ describe("SourceDesk Core Verification & Lateral-Reading Engine", () => {
     );
     assert.equal(high.riskScore, 56);
     assert.equal(high.recommendedStamp, STAMP_TYPES.FABRICATED_IMPOSTER);
+    assert.equal(high.recommendedStampLabel, "FABRICATION / IMPOSTER RISK");
+    assert.match(high.verdictLabel, /^HIGH RISK/);
 
     const textHeuristic = evaluateCustomClaim(
       [],
@@ -507,6 +513,9 @@ describe("SourceDesk Core Verification & Lateral-Reading Engine", () => {
     assert.match(d.probes.forensics.summary, /warning signs, not proof/);
     assert.match(d.probes.primary.telemetry, /^SIMULATED-GTFS-STATUS/);
     assert.match(d.debrief, /not proof of voice cloning/);
+    assert.match(d.probes.primary.summary, /explicitly denies issuing any 5:00 PM shutdown order/);
+    assert.match(d.probes.primary.telemetry, /SHUTDOWN-ORDER: Denied by ops desk/);
+    assert.match(d.debrief, /clip origin remains undetermined/);
   });
 
   it("31. calculateRoundScore ignores invalid probe strings inside inspectedProbes array", () => {
