@@ -126,6 +126,9 @@ test("DOM Smoke 18: footer explicitly discloses automated bot playtesting across
   assert.match(indexHtml, /does not query live USGS, FEMA, NOAA, GTFS, WHOIS, archive or audio-analysis services/);
   assert.match(indexHtml, /bandwidth alone is not proof of cloning/i);
   assert.match(indexHtml, /UNVERIFIED \/ CHECKLIST ONLY/);
+  assert.match(appJs, /Simulation boundary: every dispatch, agency reading, impact metric and diagram/);
+  assert.match(appJs, /aria-label="Simulated forensic discrepancy comparison diagram"/);
+  assert.doesNotMatch(JSON.stringify(DISPATCHES), /confirmed live/i);
 });
 
 test("DOM Smoke 19: all 6 dispatches and 4 probes per dispatch are free of em/en-dashes and emojis", () => {

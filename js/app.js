@@ -137,7 +137,7 @@ function buildForensicGraphicSvg(dispatch) {
   }
 
   return `
-    <svg class="forensic-svg" viewBox="0 0 520 150" role="img" aria-label="Forensic discrepancy comparison diagram">
+    <svg class="forensic-svg" viewBox="0 0 520 150" role="img" aria-label="Simulated forensic discrepancy comparison diagram">
       <rect x="8" y="8" width="240" height="134" rx="4" fill="#EFECE3" stroke="#121619" stroke-width="1.5"/>
       <text x="20" y="30" fill="#A84B08" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SIMULATED VIRAL ARTIFACT TRACE</text>
       <rect x="20" y="42" width="216" height="58" rx="3" fill="#F6F3EC" stroke="#A84B08" stroke-dasharray="4 3" stroke-width="1.5"/>
@@ -514,6 +514,7 @@ function renderPrintGuide() {
   holder.innerHTML = `
     <h2 class="print-guide-heading">Lateral Reading Field Guide</h2>
     <p class="print-guide-shortcuts">Desk keys: 1-4 run the four probes, V / M / F apply verdict stamps, N advances the wire queue.</p>
+    <p class="print-guide-shortcuts">Simulation boundary: every dispatch, agency reading, impact metric and diagram in this field guide is a fictional embedded training fixture.</p>
     <table class="print-guide-table">
       <thead><tr><th>Code</th><th>Dispatch</th><th>Verdict</th><th>Key Findings</th></tr></thead>
       <tbody>${rows}</tbody>

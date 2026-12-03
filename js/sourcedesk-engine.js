@@ -246,10 +246,10 @@ export const DISPATCHES = Object.freeze([
       viralDetail:
         "Registered 36 hours ago on .org; demands Social Security Number and bank routing PIN before midnight.",
       viralMetric: "36h Old .org Domain",
-      verifiedHeader: "Authentic Portal: DisasterAssistance.gov",
+      verifiedHeader: "Embedded Official .gov Portal Fixture",
       verifiedDetail:
-        "DNSSEC-verified US Government .gov registry; never demands banking PINs via forwarded text links.",
-      verifiedMetric: "Verified .gov Registry",
+        "Training fixture modeled on DisasterAssistance.gov: DNSSEC-verified .gov registry, no banking PIN demands through forwarded text links.",
+      verifiedMetric: "Embedded .gov Fixture",
     },
     debrief:
       "Disaster-relief imposters pair newly registered '.org' lookalike domains with midnight countdowns to harvest identity and banking data. Checking WHOIS age and official .gov portals exposes the scam before anyone loses funds.",
@@ -310,10 +310,10 @@ export const DISPATCHES = Object.freeze([
       viralDetail:
         "Window 12:00 PM to 8:00 PM, Heat Index 109 F, 6 municipal cooling centers with transit waivers.",
       viralMetric: "109 F Advisory",
-      verifiedHeader: "NOAA ASOS + City OEM Primary Feed",
+      verifiedHeader: "Embedded NOAA ASOS + City OEM Fixture",
       verifiedDetail:
-        "METAR observation 99 F / 74 F dewpoint (109 F Heat Index) + Directive #2026-14 confirmed live.",
-      verifiedMetric: "100% Concordant",
+        "Simulated METAR observation 99 F / 74 F dewpoint (109 F Heat Index) plus Directive #2026-14 inside the training fixture.",
+      verifiedMetric: "Embedded Fixture Concordance",
     },
     debrief:
       "Media literacy includes recognizing trustworthy civic alerts. When verified .gov domains, independent weather station telemetry, and municipal transit notices align without manipulative framing, editors verify and amplify the bulletin.",

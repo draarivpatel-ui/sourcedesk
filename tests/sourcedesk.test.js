@@ -478,6 +478,8 @@ describe("SourceDesk Core Verification & Lateral-Reading Engine", () => {
     assert.equal(d.correctStamp, STAMP_TYPES.FABRICATED_IMPOSTER);
     assert.deepEqual(d.keyProbes, ["whois", "primary"]);
     assert.equal(d.artifactData.type, "domain-spoof");
+    assert.match(d.artifactData.verifiedHeader, /^Embedded /);
+    assert.match(d.artifactData.verifiedMetric, /Fixture/);
   });
 
   it("28. dispatch-04-nws-heat-bulletin requires VERIFIED_BULLETIN and keyProbes primary+whois", () => {
@@ -485,6 +487,9 @@ describe("SourceDesk Core Verification & Lateral-Reading Engine", () => {
     assert.equal(d.correctStamp, STAMP_TYPES.VERIFIED_BULLETIN);
     assert.deepEqual(d.keyProbes, ["primary", "whois"]);
     assert.equal(d.artifactData.type, "telemetry-verification");
+    assert.match(d.artifactData.verifiedHeader, /^Embedded /);
+    assert.match(d.artifactData.verifiedDetail, /^Simulated /);
+    assert.doesNotMatch(d.artifactData.verifiedDetail, /confirmed live/i);
   });
 
   it("29. dispatch-05-cherry-picked-chart requires MISLEADING_CONTEXT and keyProbes forensics+primary", () => {
@@ -499,6 +504,9 @@ describe("SourceDesk Core Verification & Lateral-Reading Engine", () => {
     assert.equal(d.correctStamp, STAMP_TYPES.FABRICATED_IMPOSTER);
     assert.deepEqual(d.keyProbes, ["forensics", "primary"]);
     assert.equal(d.artifactData.type, "audio-spectrogram");
+    assert.match(d.probes.forensics.summary, /warning signs, not proof/);
+    assert.match(d.probes.primary.telemetry, /^SIMULATED-GTFS-STATUS/);
+    assert.match(d.debrief, /not proof of voice cloning/);
   });
 
   it("31. calculateRoundScore ignores invalid probe strings inside inspectedProbes array", () => {
