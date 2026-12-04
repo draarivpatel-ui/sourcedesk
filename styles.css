@@ -15,26 +15,13 @@
   src: url("./fonts/instrument-serif-400-italic.woff2") format("woff2");
 }
 
+/* JetBrains Mono and Space Grotesk each ship as one static weight. Their 400, 500, 600 and 700
+   files in fonts/ are byte-identical copies, so one rule with a weight range serves every weight
+   from a single file, the browser fetches each family once, and no weight is synthesized. */
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./fonts/jetbrains-mono-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("./fonts/jetbrains-mono-600.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 700;
+  font-weight: 400 700;
   font-display: swap;
   src: url("./fonts/jetbrains-mono-700.woff2") format("woff2");
 }
@@ -42,31 +29,7 @@
 @font-face {
   font-family: "Space Grotesk";
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./fonts/space-grotesk-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./fonts/space-grotesk-500.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("./fonts/space-grotesk-600.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 700;
+  font-weight: 400 700;
   font-display: swap;
   src: url("./fonts/space-grotesk-700.woff2") format("woff2");
 }
@@ -380,6 +343,10 @@ p {
   overflow: hidden;
   background-color: var(--bg-card);
   box-shadow: var(--shadow-elevated);
+}
+
+.hero-artwork-frame picture {
+  display: block;
 }
 
 .hero-artwork-img {

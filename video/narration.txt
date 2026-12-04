@@ -1,0 +1,17 @@
+Viral claims travel faster than their corrections. SourceDesk is a newsroom verification game where you are the evening standards editor, and six dispatches are arriving on the wire. Every dispatch is a fictional training case, and nothing on this page queries a live service.
+
+The first dispatch warns of a nighttime dam release, with a simulated eighteen thousand four hundred shares an hour. Four lateral reading instruments sit below it.
+
+Media forensics finds the photograph is real but recycled. It was taken in twenty seventeen at an out of state reservoir, and its date banner was cropped out.
+
+The primary source cross check contradicts the claim. In this fixture, the official river gauges report zero gate operations tonight and a steady river stage.
+
+Those are the two high signal probes. I stamp the story Misleading Context, and the verdict is confirmed. The desk awards sixty points for accuracy, twenty five for evidence, and ten for finding the right two probes first.
+
+The calibration lab replays five editor strategies through the same scoring engine. The blind guesser pays a twenty five point penalty on every dispatch and finishes with one hundred six points. The evidence efficient editor scores five hundred eighty five, the highest total the desk's rules allow.
+
+The payoff matrix maps all sixteen probe combinations across the six dispatches, ninety six cells in all. Focus any cell for its exact score.
+
+The desk brief export carries a SHA 256 digest over every decision and score. The tamper demo verifies the intact brief, then changes one field, and the edited brief is rejected.
+
+SourceDesk runs entirely in the browser with no dependencies. A bot playtest matrix of five hundred ninety two thousand seven hundred four combinations checks its scoring, not human playtesters. Investigate before you amplify.

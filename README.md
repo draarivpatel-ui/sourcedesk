@@ -41,15 +41,34 @@ All six dispatches are fictional embedded training cases. Agency readings, share
 - **Synthesized Web Audio & Printable Field Guide:**
   - Uses the browser Web Audio API to synthesize tactile mechanical relay and stamp acoustics (with a one-click mute toggle) and formats into a printable Lateral Reading Field Guide via `Cmd/Ctrl + P`.
 
+## Demo Script
+
+No demo video has been recorded yet. The narration and the timed click script are ready for a recording of about two and a half minutes.
+
+- `video/narration.txt` holds the narration, one paragraph per beat.
+- `video/steps.json` holds the scrolls, cursor moves and clicks for each beat. It replays at 1920 by 1080 with every target hit and no console error (43 of 43 steps in a headless Chrome replay on 2026-12-03). Its times are estimates until the narration audio exists.
+
+The script has nine beats.
+
+1. The problem and your role on the evening verification desk.
+2. The first dispatch on the wire, with 18,400 simulated shares an hour.
+3. Media forensics finds a real photograph that was recycled from 2017.
+4. The primary source cross-check contradicts the claim.
+5. Stamping Misleading Context. The desk awards 60 points for accuracy, 25 for evidence and 10 for finding the two high-signal probes first.
+6. The calibration lab replays five editor strategies. Blind guessing finishes at 106 points and the evidence-efficient editor at 585, the highest total the scoring rules allow.
+7. The payoff matrix maps 16 probe combinations across 6 dispatches, 96 cells.
+8. The desk brief export and the tamper check.
+9. What runs in the browser and what the bot playtest matrix checks.
+
 ## Automated Bot Playtest Matrix & Verification
 
 Playtesting and scoring balance verification were conducted via an automated bot simulation harness across **592,704** simulated clue-inspection and decision combinations (`scripts/verify-playtest-matrix.js`), not human subjects. The matrix exhaustively evaluates:
 
 - `6` civic verification dispatches
-- `16` ($2^4$) lateral-reading probe-inspection subsets
+- `16` lateral-reading probe-inspection subsets (two to the fourth power)
 - `3` editorial stamp verdicts (`VERIFIED_BULLETIN`, `MISLEADING_CONTEXT`, `FABRICATED_IMPOSTER`)
 - `6` active streak tiers (`0` through `5`)
-- `343` ($7^3$) custom claim checklist and headline urgency profiles
+- `343` custom claim checklist and headline urgency profiles (seven to the third power)
 
 Run the verification suite locally:
 
@@ -58,8 +77,8 @@ npm test
 npm run verify:matrix
 ```
 
-`npm test` runs **398** Node tests across five suites (`tests/sourcedesk.test.js`, `tests/dom-smoke.test.js`, `tests/calibration-lab.test.js`, `tests/revamp-regression.test.js`, `tests/batch5-security.test.js`), covering the scoring engine, static DOM/accessibility hygiene, and the full Calibration Lab surface: every strategy replay, all 96 payoff-matrix cells, all claim presets, SHA-256 known-answer vectors, canonical JSON, CSV formula-injection escaping, export digest parity, tamper verification, `#sd=` round-trips, and hostile-input rejection (`NaN`, `Infinity`, `-0`, out-of-range masks, unknown dispatch ids, XSS strings, `__proto__`). `npm run verify:matrix` exhaustively confirms scoring invariants across the full 592,704-combination automated bot playtest space.
+`npm test` runs **399** Node tests across five suites (`tests/sourcedesk.test.js`, `tests/dom-smoke.test.js`, `tests/calibration-lab.test.js`, `tests/revamp-regression.test.js`, `tests/batch5-security.test.js`), covering the scoring engine, static DOM/accessibility hygiene, and the full Calibration Lab surface: every strategy replay, all 96 payoff-matrix cells, all claim presets, SHA-256 known-answer vectors, canonical JSON, CSV formula-injection escaping, export digest parity, tamper verification, `#sd=` round-trips, and hostile-input rejection (`NaN`, `Infinity`, `-0`, out-of-range masks, unknown dispatch ids, XSS strings, `__proto__`). `npm run verify:matrix` exhaustively confirms scoring invariants across the full 592,704-combination automated bot playtest space.
 
 ## AI Tool Assistance Disclosure
 
-In accordance with Girls Who Code HHS Hackathon Rule 2, this project was developed with AI coding and illustration tool assistance for software engineering, test generation, and the isometric newsroom desk hero illustration (`img/newsroom-desk-hero.jpg`). All verification logic, educational dispatches, and scoring invariants are deterministically tested via `tests/sourcedesk.test.js`.
+In accordance with Girls Who Code HHS Hackathon Rule 2, this project was developed with AI coding and illustration tool assistance for software engineering, test generation, and the isometric newsroom desk hero illustration (`img/newsroom-desk-hero.jpg`, which the page serves as the smaller `img/newsroom-desk-hero.webp`). All verification logic, educational dispatches, and scoring invariants are deterministically tested via `tests/sourcedesk.test.js`.
