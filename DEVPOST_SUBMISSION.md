@@ -12,9 +12,10 @@ SourceDesk puts you on an evening newsroom verification desk, where you read lat
 
 A viral claim travels faster than its correction, and the people sharing it rarely stop to check who is behind it. SourceDesk trains the habit of checking. You are the evening standards editor, six dispatches arrive on the wire, and each one has to be checked before it is amplified. The page asks who registered the site, where the image first appeared, what the primary source says and how the wording pushes you to share. Stamping a story without reading any evidence costs points.
 
-## Three capabilities
+## Four capabilities
 
 - **Four lateral-reading instruments on six fictional dispatches.** A domain and WHOIS registry, a media and chart forensics bench, a primary source cross-check and an urgency scanner. Every dispatch has two high-signal probes. A correct stamp earns 60 points, both high-signal probes earn 25, and finding them with three probes or fewer earns a 10 point efficiency bonus. A stamp made with no probe inspected loses 25 points.
+- **A 30 second judge demo.** The hero button runs a fresh simulated shift through the real scoring engine, inspecting both high-signal probes and filing the correct fixture verdict on each dispatch while a polite live proof card reports the computed verdict, score, accuracy and simulated civic reach.
 - **A calibration lab that replays editor strategies.** Five strategies run through the same scoring engine the game uses, from blind guessing to evidence-efficient reading. A payoff matrix shows all 16 probe combinations on all 6 dispatches, 96 cells, each with its exact score. A free checklist scores any pasted headline from 0 to 100 on five red flags, and five presets load ready-made examples.
 - **Exports that verify themselves.** The desk brief export carries a SHA-256 digest over every decision and score. A one-click demo verifies the intact brief, then changes one field and shows the edited brief rejected.
 

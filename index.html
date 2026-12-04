@@ -98,11 +98,50 @@
       <div class="hero-copy-column">
         <h1>Investigate Before You Amplify.</h1>
         <p class="hero-lead">
-          You are on the evening verification desk. Viral flood claims, miracle study headlines, imposter relief links, and synthetic voice memos are hitting community feeds. Use lateral-reading instruments to cross-check embedded WHOIS, chart, agency and media fixtures before issuing your editorial stamp.
+          A viral claim travels faster than its correction, and the people sharing it rarely stop to check who is behind it.
         </p>
         <p class="simulation-boundary-note">
           Simulation boundary: all 6 dispatches are fictional training cases. Agency readings, share counts, impact metrics, archive comparisons and diagrams are embedded fixtures. This page does not query live USGS, FEMA, NOAA, GTFS, WHOIS, archive or audio-analysis services.
         </p>
+
+        <div class="judge-demo-panel" role="group" aria-label="30 second judge demonstration">
+          <button
+            type="button"
+            class="desk-btn judge-demo-btn"
+            id="btn-run-judge-demo"
+            aria-controls="judge-demo-proof"
+          >
+            <svg class="desk-btn-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 16 14" />
+            </svg>
+            <span class="judge-demo-label">Run 30s Judge Demo</span>
+          </button>
+
+          <div class="judge-proof-card" id="judge-demo-proof" role="status" aria-live="polite">
+            <p class="judge-proof-status" id="judge-demo-status">
+              Ready to run a fresh simulated shift through the real engine. The completed proof stays on the desk.
+            </p>
+            <dl class="judge-proof-metrics">
+              <div class="judge-proof-metric">
+                <dt>Engine verdict</dt>
+                <dd id="judge-demo-verdict">Pending</dd>
+              </div>
+              <div class="judge-proof-metric">
+                <dt>Desk score</dt>
+                <dd id="judge-demo-score">Pending</dd>
+              </div>
+              <div class="judge-proof-metric">
+                <dt>Accuracy</dt>
+                <dd id="judge-demo-accuracy">Pending</dd>
+              </div>
+              <div class="judge-proof-metric">
+                <dt>Simulated civic reach</dt>
+                <dd id="judge-demo-impact">Pending</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
 
         <div class="telemetry-strip" role="region" aria-label="Simulated shift score and civic impact telemetry">
           <div class="telemetry-cell">

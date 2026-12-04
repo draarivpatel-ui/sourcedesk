@@ -27,6 +27,10 @@ let gameState = createInitialGameState();
 let audioCtx = null;
 let archiveComparisonMode = "both";
 const activeCustomSignals = new Set();
+const JUDGE_DEMO_DISPATCH_MS = 5000;
+const JUDGE_DEMO_TOTAL_MS = 30000;
+let judgeDemoTimers = [];
+let judgeDemoRunning = false;
 
 function ensureAudioContext() {
   if (gameState.audioMuted) {
@@ -440,6 +444,172 @@ function renderCustomClaimVerifier() {
   }
 }
 
+function setTextById(id, text) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.textContent = text;
+  }
+}
+
+function clearJudgeDemoTimers() {
+  judgeDemoTimers.forEach((timerId) => window.clearTimeout(timerId));
+  judgeDemoTimers = [];
+}
+
+function setJudgeDemoButtonRunning(isRunning) {
+  const btn = document.getElementById("btn-run-judge-demo");
+  if (!btn) {
+    return;
+  }
+  btn.classList.toggle("is-running", isRunning);
+  btn.setAttribute("aria-disabled", isRunning ? ATTR_TRUE : ATTR_FALSE);
+  const label = btn.querySelector(".judge-demo-label");
+  if (label) {
+    label.textContent = isRunning ? "Judge Demo Running" : "Run 30s Judge Demo";
+  }
+}
+
+function resetJudgeDemoProof(statusText) {
+  clearJudgeDemoTimers();
+  judgeDemoRunning = false;
+  setJudgeDemoButtonRunning(false);
+  const proof = document.getElementById("judge-demo-proof");
+  if (proof) {
+    proof.classList.remove("is-running", "is-complete");
+  }
+  setTextById(
+    "judge-demo-status",
+    statusText || "Ready to run a fresh simulated shift through the real engine. The completed proof stays on the desk."
+  );
+  setTextById("judge-demo-verdict", "Pending");
+  setTextById("judge-demo-score", "Pending");
+  setTextById("judge-demo-accuracy", "Pending");
+  setTextById("judge-demo-impact", "Pending");
+}
+
+function renderJudgeDemoProof(statusText, phase) {
+  const progress = getDispatchProgressSummary(gameState);
+  const currentDispatch = DISPATCHES[gameState.currentIndex];
+  const currentDecision = gameState.decisionsByDispatch[currentDispatch.id];
+  const combinedCivicImpact = gameState.sharesPrevented + gameState.verifiedReachSupported;
+  let verdictText = `${currentDispatch.code} under review`;
+
+  if (progress.completedCount === DISPATCHES.length) {
+    verdictText = `${progress.rating.grade} / ${progress.rating.title}`;
+  } else if (currentDecision) {
+    verdictText = `${STAMP_LABELS[currentDecision.selectedStamp]} filed on ${currentDispatch.code}`;
+  }
+
+  const proof = document.getElementById("judge-demo-proof");
+  if (proof) {
+    proof.classList.toggle("is-running", Object.is(phase, "running"));
+    proof.classList.toggle("is-complete", Object.is(phase, "complete"));
+  }
+  setTextById("judge-demo-status", statusText);
+  setTextById("judge-demo-verdict", verdictText);
+  setTextById("judge-demo-score", `${gameState.totalScore} / ${DISPATCHES.length * 100}`);
+  setTextById(
+    "judge-demo-accuracy",
+    progress.completedCount > 0
+      ? `${progress.correctCount} of ${progress.completedCount} correct (${progress.accuracyPercent}%)`
+      : "No stamps yet"
+  );
+  setTextById("judge-demo-impact", combinedCivicImpact.toLocaleString("en-US"));
+}
+
+function scheduleJudgeDemoStep(delay, callback) {
+  const timerId = window.setTimeout(callback, delay);
+  judgeDemoTimers.push(timerId);
+}
+
+function resetArchiveComparisonMode() {
+  archiveComparisonMode = "both";
+  document.querySelectorAll("[data-compare-mode]").forEach((btn) => {
+    const active = Object.is(btn.getAttribute("data-compare-mode"), "both");
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", active ? ATTR_TRUE : ATTR_FALSE);
+  });
+}
+
+function inspectJudgeDemoProbe(dispatch, probeKey, statusText) {
+  gameState = inspectProbe(gameState, dispatch.id, probeKey);
+  playMechanicalSound("probe");
+  rerender();
+  renderJudgeDemoProof(statusText, "running");
+}
+
+function finishJudgeDemoRun() {
+  clearJudgeDemoTimers();
+  judgeDemoRunning = false;
+  setJudgeDemoButtonRunning(false);
+  rerender();
+  renderJudgeDemoProof(
+    "Demo complete. The real engine inspected both high-signal probes and filed the correct fixture verdict on every dispatch.",
+    "complete"
+  );
+}
+
+function handleJudgeDemoRun() {
+  if (judgeDemoRunning) {
+    renderJudgeDemoProof("Demo already running. The live proof card will update when the 30 second replay finishes.", "running");
+    return;
+  }
+
+  clearJudgeDemoTimers();
+  judgeDemoRunning = true;
+  const freshState = createInitialGameState();
+  gameState = {
+    ...freshState,
+    audioMuted: gameState.audioMuted,
+    shortcutsEnabled: gameState.shortcutsEnabled,
+  };
+  resetArchiveComparisonMode();
+  setJudgeDemoButtonRunning(true);
+  rerender();
+  renderJudgeDemoProof("Starting a fresh 30 second replay through the real scoring engine.", "running");
+
+  DISPATCHES.forEach((dispatch, index) => {
+    const baseDelay = index * JUDGE_DEMO_DISPATCH_MS;
+    scheduleJudgeDemoStep(baseDelay, () => {
+      gameState = selectDispatchIndex(gameState, index);
+      playMechanicalSound("probe");
+      rerender();
+      renderJudgeDemoProof(
+        `Dispatch ${index + 1} of ${DISPATCHES.length}: ${dispatch.code} is on the desk.`,
+        "running"
+      );
+    });
+
+    scheduleJudgeDemoStep(baseDelay + 850, () => {
+      inspectJudgeDemoProbe(
+        dispatch,
+        dispatch.keyProbes[0],
+        `${dispatch.code}: first high-signal probe inspected through the real engine.`
+      );
+    });
+
+    scheduleJudgeDemoStep(baseDelay + 1700, () => {
+      inspectJudgeDemoProbe(
+        dispatch,
+        dispatch.keyProbes[1],
+        `${dispatch.code}: both high-signal probes are now inspected.`
+      );
+    });
+
+    scheduleJudgeDemoStep(baseDelay + 2700, () => {
+      gameState = submitDispatchStamp(gameState, dispatch.id, dispatch.correctStamp);
+      playMechanicalSound("stamp-correct");
+      rerender();
+      renderJudgeDemoProof(
+        `${dispatch.code}: real engine verdict and score breakdown filed.`,
+        "running"
+      );
+    });
+  });
+
+  scheduleJudgeDemoStep(JUDGE_DEMO_TOTAL_MS, finishJudgeDemoRun);
+}
+
 function renderAll() {
   renderScenarioSwitcher();
   renderTopTelemetry();
@@ -540,6 +710,15 @@ function initSourceDeskApp() {
   broadcastGameState();
 
   document.addEventListener("click", (event) => {
+    if (event.target.closest("#btn-run-judge-demo")) {
+      handleJudgeDemoRun();
+      return;
+    }
+
+    if (judgeDemoRunning && !event.target.closest("#btn-reset-desk")) {
+      return;
+    }
+
     const tabBtn = event.target.closest("[data-dispatch-index]");
     if (tabBtn) {
       const idx = Number(tabBtn.getAttribute("data-dispatch-index"));
@@ -581,16 +760,17 @@ function initSourceDeskApp() {
     }
 
     if (event.target.closest("#btn-reset-desk")) {
+      const demoWasRunning = judgeDemoRunning;
+      resetJudgeDemoProof(
+        demoWasRunning
+          ? "Demo stopped. The desk was reset before the 30 second replay finished."
+          : undefined
+      );
       gameState = createInitialGameState();
       activeCustomSignals.clear();
-      archiveComparisonMode = "both";
+      resetArchiveComparisonMode();
       document.querySelectorAll(".custom-signal-checkbox").forEach((cb) => {
         cb.checked = false;
-      });
-      document.querySelectorAll("[data-compare-mode]").forEach((b) => {
-        const active = Object.is(b.getAttribute("data-compare-mode"), "both");
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", active ? ATTR_TRUE : ATTR_FALSE);
       });
       rerender();
       return;
@@ -634,7 +814,7 @@ function initSourceDeskApp() {
   }
 
   document.addEventListener("keydown", (event) => {
-    if (!gameState.shortcutsEnabled) {
+    if (!gameState.shortcutsEnabled || judgeDemoRunning) {
       return;
     }
     const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : "";

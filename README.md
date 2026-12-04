@@ -28,6 +28,8 @@ All six dispatches are fictional embedded training cases. Agency readings, share
 - **Evidence Efficiency Scoring & Blind-Stamp Penalty:**
   - Players earn base accuracy points (`+60`), lateral evidence points (`+25` for uncovering both high-signal probes), an **Evidence Efficiency Bonus** (`+10`) for identifying the two highest-signal probes before stamping, and streak bonuses (`+1` to `+5`).
   - Stamping a dispatch without inspecting any lateral evidence triggers a `-25` blind-guess penalty.
+- **30-Second Judge Demo Proof Card:**
+  - A hero control runs a fresh simulated shift through the real scoring engine in about 30 seconds, inspecting both high-signal probes and filing the correct fixture verdict on each dispatch while an `aria-live="polite"` proof card reports the computed score, accuracy, rating and simulated civic reach.
 - **Custom Claim & Headline Risk Checklist:**
   - Students can paste any real-world headline or forwarded message and toggle five lateral-reading red flags to compute a live Credibility Risk Score (`0-100`) and remediation checklist.
   - This checklist never verifies facts, queries live sources, or proves a claim true. A clean or empty checklist returns `UNVERIFIED / CHECKLIST ONLY`, never a factual verified stamp.
