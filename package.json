@@ -1,7 +1,7 @@
 {
   "name": "sourcedesk",
   "version": "1.0.0",
-  "description": "SourceDesk: Civic Lateral-Reading and Media Verification Desk Game for the Girls Who Code HHS Hackathon 2026",
+  "description": "SourceDesk: Civic Lateral-Reading and Media Verification Desk Game for the Civic Verification Hackathon 2026",
   "type": "module",
   "private": true,
   "scripts": {

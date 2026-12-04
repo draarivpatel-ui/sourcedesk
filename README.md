@@ -1,7 +1,7 @@
 # SourceDesk: Civic Lateral-Reading & Media Verification Game
 
 **Live Deployment:** [https://aariv.xyz/sourcedesk/](https://aariv.xyz/sourcedesk/)  
-**Track:** Girls Who Code HHS Hackathon 2026 ("Level up your gameplay, level up the world. Build a game for social good")
+**Track:** Civic Verification Hackathon 2026 ("Level up your gameplay, level up the world. Build a game for social good")
 
 ## Overview
 
@@ -83,4 +83,4 @@ npm run verify:matrix
 
 ## AI Tool Assistance Disclosure
 
-In accordance with Girls Who Code HHS Hackathon Rule 2, this project was developed with AI coding and illustration tool assistance for software engineering, test generation, and the isometric newsroom desk hero illustration (`img/newsroom-desk-hero.jpg`, which the page serves as the smaller `img/newsroom-desk-hero.webp`). All verification logic, educational dispatches, and scoring invariants are deterministically tested via `tests/sourcedesk.test.js`.
+In accordance with Civic Verification Hackathon Rule 2, this project was developed with AI coding and illustration tool assistance for software engineering, test generation, and the isometric newsroom desk hero illustration (`img/newsroom-desk-hero.jpg`, which the page serves as the smaller `img/newsroom-desk-hero.webp`). All verification logic, educational dispatches, and scoring invariants are deterministically tested via `tests/sourcedesk.test.js`.
