@@ -27,7 +27,7 @@ Plain HTML, CSS and JavaScript with zero runtime dependencies and no build step.
 
 | Claim | Value | Command |
 | --- | --- | --- |
-| Node tests passing | 399 of 399, 0 failing | `npm test` |
+| Node tests passing | 401 of 401, 0 failing | `npm test` |
 | Bot playtest matrix | 592,704 combinations, status `VERIFIED` | `npm run verify:matrix` |
 | Dispatches, probe subsets, stamps, streak tiers, claim profiles | 6, 16, 3, 6 and 343 | `npm run verify:matrix` prints the dimensions |
 | Editor strategies replayed | 5 | Command A |
