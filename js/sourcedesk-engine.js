@@ -68,7 +68,7 @@ export const DISPATCHES = Object.freeze([
     category: "Civic Emergency Claim",
     headline: "Emergency Nighttime Dam Release Flooding Route 9",
     sourceOutlet: "riverwatch-daily-buzz.net",
-    sourceHandle: "@BrazosValleyAlertNow",
+    sourceHandle: "@RiverValleyAlertNow",
     timestampLabel: "23:42 LOCAL",
     viralVelocity: 18400,
     correctStamp: STAMP_TYPES.MISLEADING_CONTEXT,
